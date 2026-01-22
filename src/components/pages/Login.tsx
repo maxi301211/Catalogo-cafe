@@ -1,12 +1,14 @@
 import { Row, Col, Form, Button } from "react-bootstrap";
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { useNavigate } from "react-router";
+import { type Users } from "../../types/types"
 
-interface Users {
-  email: string;
-  password: string;
+interface LoginProps {
+  setIslogueado: React.Dispatch<React.SetStateAction<boolean>>
 }
 
-const Login = () => {
+
+const Login = ({setIslogueado}: LoginProps) => {
   const {
     register,
     handleSubmit,
@@ -14,10 +16,17 @@ const Login = () => {
     formState: { errors },
   } = useForm<Users>();
 
+        const navegacion = useNavigate()
+
+
   const loginUSer: SubmitHandler<Users> = (user: Users) => {
-    console.log(import.meta.env.VITE_API_EMAIL);
-    console.log(import.meta.env.VITE_API_PASSWORD);
-    console.log(user);
+    if(user.email === import.meta.env.VITE_API_EMAIL && user.password === import.meta.env.VITE_API_PASSWORD){
+      setIslogueado(true)
+      sessionStorage.setItem('keyUser', JSON.stringify(true))
+        navegacion('/admin')
+    }else{
+        console.log('correo o contraseña incorrecta')
+    }
     reset();
   };
 

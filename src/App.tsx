@@ -2,18 +2,23 @@ import Administrador from "./components/pages/Administrador";
 import DetalleProducto from "./components/pages/DetalleProducto";
 import Error404 from "./components/pages/Error404";
 import Inicio from "./components/pages/Inicio";
-import CardProducto from "./components/pages/producto/CardProducto";
 import FormularioProducto from "./components/pages/producto/FormularioProducto";
 import Login from "./components/pages/Login";
 import Footer from "./components/shared/Footer";
 import Menu from "./components/shared/Menu";
 import { BrowserRouter, Routes, Route } from "react-router";
+import { useState } from "react";
 
 function App() {
+  const usuarioSessionStorage: boolean = JSON.parse(
+    sessionStorage.getItem("userKey") ?? "false",
+  );
+  const [isLogueado, setIsLogueado] = useState(usuarioSessionStorage);
+
   return (
     <>
       <BrowserRouter>
-        <Menu></Menu>
+        <Menu isLogueado={isLogueado} setIsLogueado={setIsLogueado}></Menu>
         <main>
           <Routes>
             <Route path="/" element={<Inicio></Inicio>}></Route>
@@ -23,7 +28,7 @@ function App() {
             ></Route>
             <Route
               path="/login"
-              element={<Login></Login>}
+              element={<Login setIslogueado={setIsLogueado}></Login>}
             ></Route>
             <Route
               path="/admin"

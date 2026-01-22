@@ -1,8 +1,13 @@
-import { Navbar, Container, Nav } from "react-bootstrap";
+import { Navbar, Container, Nav, Button } from "react-bootstrap";
 import logo from "../../assets/coffee_Logo.png";
 import { NavLink, Link } from "react-router";
 
-const Menu = () => {
+interface MenuProps {
+  isLogueado: boolean;
+  setIsLogueado: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const Menu = ({ isLogueado, setIslogueado }: MenuProps) => {
   return (
     <Navbar expand="lg" className="bg-body-tertiary">
       <Container>
@@ -20,12 +25,21 @@ const Menu = () => {
             <NavLink className="nav-link" to={"/"}>
               Inicio
             </NavLink>
-            <NavLink className={"nav-link"} to={"/admin"}>
-              Administrador
-            </NavLink>
-            <NavLink className="nav-link " to={"/login"}>
-              Login
-            </NavLink>
+
+            {isLogueado ? (
+              <>
+                <NavLink className={"nav-link"} to={"/admin"}>
+                  Administrador
+                </NavLink>
+                <Button className="nav-link">logout</Button>
+              </>
+            ) : (
+              <>
+                <NavLink className="nav-link " to={"/login"}>
+                  Login
+                </NavLink>
+              </>
+            )}
           </Nav>
         </Navbar.Collapse>
       </Container>
