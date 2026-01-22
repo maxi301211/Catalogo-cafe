@@ -14,7 +14,7 @@ const Administrador = () => {
       <Table responsive striped bordered hover>
         <thead>
           <tr className="text-center">
-            <th>Cod</th>
+            <th>#</th>
             <th>Producto</th>
             <th>Precio</th>
             <th>URL de Imagen</th>
