@@ -4,6 +4,7 @@ import Error404 from "./components/pages/Error404";
 import Inicio from "./components/pages/Inicio";
 import CardProducto from "./components/pages/producto/CardProducto";
 import FormularioProducto from "./components/pages/producto/FormularioProducto";
+import Login from "./components/pages/Login";
 import Footer from "./components/shared/Footer";
 import Menu from "./components/shared/Menu";
 import { BrowserRouter, Routes, Route } from "react-router";
@@ -19,6 +20,10 @@ function App() {
             <Route
               path="/detalle"
               element={<DetalleProducto></DetalleProducto>}
+            ></Route>
+            <Route
+              path="/login"
+              element={<Login></Login>}
             ></Route>
             <Route
               path="/admin"
