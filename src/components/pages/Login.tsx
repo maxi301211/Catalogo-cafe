@@ -22,7 +22,7 @@ const Login = ({setIslogueado}: LoginProps) => {
   const loginUSer: SubmitHandler<Users> = (user: Users) => {
     if(user.email === import.meta.env.VITE_API_EMAIL && user.password === import.meta.env.VITE_API_PASSWORD){
       setIslogueado(true)
-      sessionStorage.setItem('keyUser', JSON.stringify(true))
+      sessionStorage.setItem('userKey', JSON.stringify(true))
         navegacion('/admin')
     }else{
         console.log('correo o contraseña incorrecta')
