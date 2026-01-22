@@ -13,10 +13,10 @@ function App() {
       <Menu></Menu>
       <main>
         {/* <Error404></Error404> */}
-        {/* <Inicio></Inicio> */}
+        <Inicio></Inicio>
         {/* <Administrador></Administrador> */}
         {/* <DetalleProducto></DetalleProducto> */}
-        <FormularioProducto></FormularioProducto>
+        {/* <FormularioProducto></FormularioProducto> */}
       </main>
       <Footer></Footer>
     </>
