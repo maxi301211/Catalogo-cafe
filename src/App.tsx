@@ -8,6 +8,7 @@ import Footer from "./components/shared/Footer";
 import Menu from "./components/shared/Menu";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { useState } from "react";
+import ProtectorRutas from "./components/routes/ProtectorRutas";
 
 function App() {
   const usuarioSessionStorage: boolean = JSON.parse(
@@ -32,16 +33,20 @@ function App() {
             ></Route>
             <Route
               path="/admin"
-              element={<Administrador></Administrador>}
-            ></Route>
-            <Route
-              path="/admin/crear"
-              element={<FormularioProducto></FormularioProducto>}
-            ></Route>
-            <Route
-              path="/admin/editar"
-              element={<FormularioProducto></FormularioProducto>}
-            ></Route>
+              element={
+                <ProtectorRutas isLogueado={isLogueado}></ProtectorRutas>
+              }
+            >
+              <Route index element={<Administrador></Administrador>}></Route>
+              <Route
+                path="/admin/crear"
+                element={<FormularioProducto></FormularioProducto>}
+              ></Route>
+              <Route
+                path="/admin/editar"
+                element={<FormularioProducto></FormularioProducto>}
+              ></Route>
+            </Route>
             <Route path="*" element={<Error404></Error404>}></Route>
           </Routes>
         </main>
