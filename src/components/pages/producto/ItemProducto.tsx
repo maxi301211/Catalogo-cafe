@@ -1,4 +1,5 @@
 import { Button } from "react-bootstrap";
+import { Link } from "react-router";
 
 const ItemProducto = () => {
   return (
@@ -15,9 +16,9 @@ const ItemProducto = () => {
       </td>
       <td>Bebida caliente</td>
       <td className="text-center">
-        <Button variant="warning" className="me-lg-2">
+        <Link  className="me-lg-2 btn btn-warning" to={'/admin/editar'}>
           <i className="bi bi-pencil-square"></i>
-        </Button>
+        </Link>
         <Button variant="danger">
           <i className="bi bi-trash"></i>
         </Button>
