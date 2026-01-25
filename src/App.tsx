@@ -35,7 +35,10 @@ function App() {
         <Menu isLogueado={isLogueado} setIsLogueado={setIsLogueado}></Menu>
         <main>
           <Routes>
-            <Route path="/" element={<Inicio productos={productos}></Inicio>}></Route>
+            <Route
+              path="/"
+              element={<Inicio productos={productos}></Inicio>}
+            ></Route>
             <Route
               path="/detalle"
               element={<DetalleProducto></DetalleProducto>}
@@ -61,11 +64,19 @@ function App() {
               ></Route>
               <Route
                 path="/admin/crear"
-                element={<FormularioProducto></FormularioProducto>}
+                element={
+                  <FormularioProducto
+                    titulo={"Crear producto"}
+                  ></FormularioProducto>
+                }
               ></Route>
               <Route
                 path="/admin/editar"
-                element={<FormularioProducto></FormularioProducto>}
+                element={
+                  <FormularioProducto
+                    titulo={"Editar producto"}
+                  ></FormularioProducto>
+                }
               ></Route>
             </Route>
             <Route path="*" element={<Error404></Error404>}></Route>
