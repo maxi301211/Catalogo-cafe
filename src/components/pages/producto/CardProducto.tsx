@@ -1,27 +1,31 @@
-import { Col, Card,  } from "react-bootstrap";
+import { Col, Card } from "react-bootstrap";
 import { Link } from "react-router";
+import type { Producto } from "../../../types/types";
 
-const CardProducto = () => {
+interface CardProps {
+  producto: Producto;
+}
+
+const CardProducto = ({producto}: CardProps) => {
   return (
     <Col md={4} lg={3} className="mb-3">
       <Card className="h-100">
         <div>
           <img
-            src="https://images.pexels.com/photos/414555/pexels-photo-414555.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-            alt="cafe"
+            src={producto.imagen}
+            alt={producto.nombre}
             className="card-img-top-nueva"
           />
         </div>
         <Card.Body>
-          <Card.Title className="primary-font">Capuchino</Card.Title>
+          <Card.Title className="primary-font">{producto.nombre}</Card.Title>
           <Card.Text>
-            Descripción: Descripción: Espuma de leche cremosa sobre un espresso
-            fuerte. <br className="mb-2" />
-            <span className="fw-bold">Precio: $350</span>
+            {producto.descripcion_breve} <br className="mb-2" />
+            <span className="fw-bold">Precio: ${producto.precio}</span>
           </Card.Text>
         </Card.Body>
         <Card.Footer className="text-end">
-          <Link to={'/detalle'} className="me-2 btn btn-success">
+          <Link to={"/detalle"} className="me-2 btn btn-success">
             Ver más
           </Link>
         </Card.Footer>

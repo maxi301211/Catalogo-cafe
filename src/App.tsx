@@ -7,22 +7,27 @@ import Login from "./components/pages/Login";
 import Footer from "./components/shared/Footer";
 import Menu from "./components/shared/Menu";
 import { BrowserRouter, Routes, Route } from "react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProtectorRutas from "./components/routes/ProtectorRutas";
-import type {Producto} from "./types/types"
+import type { Producto } from "./types/types";
 
 function App() {
-  const usuarioSessionStorage: boolean = JSON.parse(
-    sessionStorage.getItem("userKey") ?? "false",
-  );
+  const usuarioSessionStorage: boolean =
+    JSON.parse(sessionStorage.getItem("userKey") as string) || false;
+  const productosLocalStorage =
+    JSON.parse(localStorage.getItem("productos-cafe") as string) || [];
+
   const [isLogueado, setIsLogueado] = useState(usuarioSessionStorage);
+  const [productos, setProductos] = useState<Producto[]>(productosLocalStorage);
 
-  const [productos, setProductos] = useState<Producto[]>([]);
+  useEffect(() => {
+    localStorage.setItem("productos-cafe", JSON.stringify(productos));
+  }, [productos]);
 
-  const cargarProducto = (productoNuevo: Producto) =>{
-    setProductos([...productos, productoNuevo])
-    return true;
-  }
+  // const cargarProducto = (productoNuevo: Producto) => {
+  //   setProductos([...productos, productoNuevo]);
+  //   return true;
+  // };
 
   return (
     <>
@@ -30,7 +35,7 @@ function App() {
         <Menu isLogueado={isLogueado} setIsLogueado={setIsLogueado}></Menu>
         <main>
           <Routes>
-            <Route path="/" element={<Inicio></Inicio>}></Route>
+            <Route path="/" element={<Inicio productos={productos}></Inicio>}></Route>
             <Route
               path="/detalle"
               element={<DetalleProducto></DetalleProducto>}
@@ -45,7 +50,15 @@ function App() {
                 <ProtectorRutas isLogueado={isLogueado}></ProtectorRutas>
               }
             >
-              <Route index element={<Administrador setProductos={setProductos} productos={productos}></Administrador>}></Route>
+              <Route
+                index
+                element={
+                  <Administrador
+                    setProductos={setProductos}
+                    productos={productos}
+                  ></Administrador>
+                }
+              ></Route>
               <Route
                 path="/admin/crear"
                 element={<FormularioProducto></FormularioProducto>}
