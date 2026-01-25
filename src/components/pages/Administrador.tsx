@@ -5,15 +5,15 @@ import type { Producto } from "../../types/types";
 import { productoPrueba } from "../../data/productosPruebas";
 
 interface AdminProps {
-  cargarProducto: (productoNuevo: Producto[]) => boolean;
+  setProductos: React.Dispatch<React.SetStateAction<Producto[]>>
+  productos: Producto[];
 }
 
-const Administrador = ({ cargarProducto }: AdminProps) => {
+const Administrador = ({ setProductos, productos }: AdminProps) => {
+  const cargarProductoPrueba = () => {
+    setProductos(productoPrueba);
+  };
 
-  const cargarProductoPrueba = ()=>{
-    cargarProducto(productoPrueba)
-  }
-  
   return (
     <section className="container mainSection">
       <div className="d-flex justify-content-between align-items-center mt-5">
@@ -22,7 +22,11 @@ const Administrador = ({ cargarProducto }: AdminProps) => {
           <Link to={"/admin/crear"} className="btn btn-primary me-2">
             <i className="bi bi-file-earmark-plus"></i>
           </Link>
-          <Button variant="info" className="text-light0" onClick={cargarProductoPrueba}>
+          <Button
+            variant="info"
+            className="text-light0"
+            onClick={cargarProductoPrueba}
+          >
             <i className="bi bi-database-fill-up"></i>
           </Button>
         </div>
@@ -40,7 +44,10 @@ const Administrador = ({ cargarProducto }: AdminProps) => {
           </tr>
         </thead>
         <tbody>
-          <ItemProducto></ItemProducto>
+          {
+         
+            productos.map((producto, fila)=><ItemProducto key={producto.id} producto={producto} fila={fila+1}></ItemProducto>)
+          }
         </tbody>
       </Table>
     </section>

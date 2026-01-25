@@ -19,8 +19,8 @@ function App() {
 
   const [productos, setProductos] = useState<Producto[]>([]);
 
-  const cargarProducto = (productoNuevo: Producto[]) =>{
-    setProductos([...productos, ...productoNuevo])
+  const cargarProducto = (productoNuevo: Producto) =>{
+    setProductos([...productos, productoNuevo])
     return true;
   }
 
@@ -45,7 +45,7 @@ function App() {
                 <ProtectorRutas isLogueado={isLogueado}></ProtectorRutas>
               }
             >
-              <Route index element={<Administrador cargarProducto={cargarProducto}></Administrador>}></Route>
+              <Route index element={<Administrador setProductos={setProductos} productos={productos}></Administrador>}></Route>
               <Route
                 path="/admin/crear"
                 element={<FormularioProducto></FormularioProducto>}
