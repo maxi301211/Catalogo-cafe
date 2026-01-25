@@ -1,7 +1,7 @@
 import { Row, Col, Form, Button } from "react-bootstrap";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
-import { type Users } from "../../types/types"
+import { type User } from "../../types/types"
 
 interface LoginProps {
   setIslogueado: React.Dispatch<React.SetStateAction<boolean>>
@@ -14,12 +14,12 @@ const Login = ({setIslogueado}: LoginProps) => {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<Users>();
+  } = useForm<User>();
 
         const navegacion = useNavigate()
 
 
-  const loginUSer: SubmitHandler<Users> = (user: Users) => {
+  const loginUSer: SubmitHandler<User> = (user: User) => {
     if(user.email === import.meta.env.VITE_API_EMAIL && user.password === import.meta.env.VITE_API_PASSWORD){
       setIslogueado(true)
       sessionStorage.setItem('userKey', JSON.stringify(true))

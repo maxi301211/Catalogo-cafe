@@ -9,12 +9,20 @@ import Menu from "./components/shared/Menu";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { useState } from "react";
 import ProtectorRutas from "./components/routes/ProtectorRutas";
+import type {Producto} from "./types/types"
 
 function App() {
   const usuarioSessionStorage: boolean = JSON.parse(
     sessionStorage.getItem("userKey") ?? "false",
   );
   const [isLogueado, setIsLogueado] = useState(usuarioSessionStorage);
+
+  const [productos, setProductos] = useState<Producto[]>([]);
+
+  const cargarProducto = (productoNuevo: Producto[]) =>{
+    setProductos([...productos, ...productoNuevo])
+    return true;
+  }
 
   return (
     <>
@@ -37,7 +45,7 @@ function App() {
                 <ProtectorRutas isLogueado={isLogueado}></ProtectorRutas>
               }
             >
-              <Route index element={<Administrador></Administrador>}></Route>
+              <Route index element={<Administrador cargarProducto={cargarProducto}></Administrador>}></Route>
               <Route
                 path="/admin/crear"
                 element={<FormularioProducto></FormularioProducto>}

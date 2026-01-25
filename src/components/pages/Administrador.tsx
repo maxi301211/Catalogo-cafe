@@ -1,15 +1,31 @@
-import { Table } from "react-bootstrap";
+import { Table, Button } from "react-bootstrap";
 import ItemProducto from "./producto/ItemProducto";
 import { Link } from "react-router";
+import type { Producto } from "../../types/types";
+import { productoPrueba } from "../../data/productosPruebas";
 
-const Administrador = () => {
-    return (
-        <section className="container mainSection">
+interface AdminProps {
+  cargarProducto: (productoNuevo: Producto[]) => boolean;
+}
+
+const Administrador = ({ cargarProducto }: AdminProps) => {
+
+  const cargarProductoPrueba = ()=>{
+    cargarProducto(productoPrueba)
+  }
+  
+  return (
+    <section className="container mainSection">
       <div className="d-flex justify-content-between align-items-center mt-5">
         <h1 className="display-4 ">Productos disponibles</h1>
-        <Link to={'/admin/crear'} className="btn btn-primary" >
-          <i className="bi bi-file-earmark-plus"></i>
-        </Link>
+        <div>
+          <Link to={"/admin/crear"} className="btn btn-primary me-2">
+            <i className="bi bi-file-earmark-plus"></i>
+          </Link>
+          <Button variant="info" className="text-light0" onClick={cargarProductoPrueba}>
+            <i className="bi bi-database-fill-up"></i>
+          </Button>
+        </div>
       </div>
       <hr />
       <Table responsive striped bordered hover>
@@ -24,11 +40,11 @@ const Administrador = () => {
           </tr>
         </thead>
         <tbody>
-  <ItemProducto></ItemProducto>
+          <ItemProducto></ItemProducto>
         </tbody>
       </Table>
     </section>
-    );
+  );
 };
 
 export default Administrador;
