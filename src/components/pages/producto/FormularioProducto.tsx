@@ -4,9 +4,10 @@ import type { Producto } from "../../../types/types";
 
 interface FormProductosProps {
   titulo: string;
+  cargarProducto?: (nuevoProducto: Producto) => boolean;
 }
 
-const FormularioProducto = ({ titulo }: FormProductosProps) => {
+const FormularioProducto = ({ titulo, cargarProducto }: FormProductosProps) => {
   const {
     register,
     handleSubmit,
@@ -16,6 +17,9 @@ const FormularioProducto = ({ titulo }: FormProductosProps) => {
 
   const onSubmit: SubmitHandler<Producto> = (producto) => {
     console.log(producto);
+    if (titulo === "Crear producto") {
+      cargarProducto?.(producto);
+    }
     reset();
   };
 
@@ -109,16 +113,18 @@ const FormularioProducto = ({ titulo }: FormProductosProps) => {
             type="text"
             placeholder="Ej: Una taza de café suave y aromático."
             as="textarea"
-            {...register('descripcion_breve', {
-              required: 'la descripción breve es un dato obligatorio',
-              minLength:{
+            {...register("descripcion_breve", {
+              required: "la descripción breve es un dato obligatorio",
+              minLength: {
                 value: 5,
-                message: 'La descripción breve debe tener al menos 5 caracteres'
+                message:
+                  "La descripción breve debe tener al menos 5 caracteres",
               },
-              maxLength:{
+              maxLength: {
                 value: 200,
-                message: 'La descripción breve debe tener como maximo 200 caracteres'
-              }
+                message:
+                  "La descripción breve debe tener como maximo 200 caracteres",
+              },
             })}
           />
           <Form.Text className="text-danger">
@@ -132,16 +138,18 @@ const FormularioProducto = ({ titulo }: FormProductosProps) => {
             placeholder="Ej: El café americano es una bebida caliente que consiste en un espresso diluido con agua caliente, lo que resulta en una taza de café suave y aromático. Es una opción popular para aquellos que prefieren un café menos intenso que el espresso tradicional. Perfecto para disfrutar en cualquier momento del día."
             as="textarea"
             rows={4}
-            {...register('descripcion_amplia', {
-              required: 'La descripción amplia es un dato obligatorio',
-              minLength:{
+            {...register("descripcion_amplia", {
+              required: "La descripción amplia es un dato obligatorio",
+              minLength: {
                 value: 10,
-                message: 'La descripción amplia debe tener al menos 10 caracteres',
+                message:
+                  "La descripción amplia debe tener al menos 10 caracteres",
               },
-              maxLength:{
+              maxLength: {
                 value: 500,
-                message: 'La decripción amplia debe tener como maximo 500 caracteres'
-              }
+                message:
+                  "La decripción amplia debe tener como maximo 500 caracteres",
+              },
             })}
           />
           <Form.Text className="text-danger">

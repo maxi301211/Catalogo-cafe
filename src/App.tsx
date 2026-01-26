@@ -10,6 +10,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import { useEffect, useState } from "react";
 import ProtectorRutas from "./components/routes/ProtectorRutas";
 import type { Producto } from "./types/types";
+import { v4 as uuidv4 } from "uuid";
 
 function App() {
   const usuarioSessionStorage: boolean =
@@ -24,10 +25,11 @@ function App() {
     localStorage.setItem("productos-cafe", JSON.stringify(productos));
   }, [productos]);
 
-  // const cargarProducto = (productoNuevo: Producto) => {
-  //   setProductos([...productos, productoNuevo]);
-  //   return true;
-  // };
+  const cargarProducto = (productoNuevo: Producto) => {
+    productoNuevo.id = uuidv4();
+    setProductos([...productos, productoNuevo]);
+    return true;
+  };
 
   return (
     <>
@@ -67,6 +69,7 @@ function App() {
                 element={
                   <FormularioProducto
                     titulo={"Crear producto"}
+                    cargarProducto={cargarProducto}
                   ></FormularioProducto>
                 }
               ></Route>
