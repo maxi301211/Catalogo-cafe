@@ -31,10 +31,29 @@ function App() {
     return true;
   };
 
-  const borrarProducto = (idProducto: string) =>{
-    const productosFiltrados = productos.filter((producto)=> producto.id !== idProducto)
-    setProductos(productosFiltrados)
+  const borrarProducto = (idProducto: string) => {
+    const productosFiltrados = productos.filter(
+      (producto) => producto.id !== idProducto,
+    );
+    setProductos(productosFiltrados);
     return true;
+  };
+
+  const buscarProducto = (idProducto: string): Producto =>
+    productos.find((producto) => producto.id === idProducto) as Producto;
+
+  const modificarProducto = (idProducto: string, producto: Producto):boolean =>{
+    const productosEditados = productos.map((itemProducto): Producto=>{
+      if(itemProducto.id === idProducto){
+        return {
+          ...itemProducto,
+          ...producto
+        }
+      }
+      return itemProducto
+    })
+    setProductos(productosEditados)
+    return true
   }
 
   return (
@@ -85,6 +104,8 @@ function App() {
                 element={
                   <FormularioProducto
                     titulo={"Editar producto"}
+                    buscarProducto={buscarProducto}
+                    modificarProducto={modificarProducto}
                   ></FormularioProducto>
                 }
               ></Route>

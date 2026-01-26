@@ -28,7 +28,7 @@ const ItemProducto = ({ producto, fila, borrarProducto }: ItemProps) => {
             text: `El producto "${producto.nombre}" ha sido eliminado`,
             icon: "success",
           });
-        }else {
+        } else {
           Swal.fire({
             title: "Upss!",
             text: `El producto "${producto.nombre}" no ha podido ser eliminado`,
@@ -53,7 +53,10 @@ const ItemProducto = ({ producto, fila, borrarProducto }: ItemProps) => {
       </td>
       <td>{producto.categoria}</td>
       <td className="text-center">
-        <Link className="me-lg-2 btn btn-warning" to={"/admin/editar/"+ producto.id}>
+        <Link
+          className="me-lg-2 btn btn-warning"
+          to={"/admin/editar/" + producto.id}
+        >
           <i className="bi bi-pencil-square"></i>
         </Link>
         <Button variant="danger" onClick={eliminarProducto}>

@@ -2,19 +2,37 @@ import { Form, Button } from "react-bootstrap";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { Producto } from "../../../types/types";
 import Swal from "sweetalert2";
+import { useParams } from "react-router";
+import { useEffect } from "react";
 
 interface FormProductosProps {
   titulo: string;
   cargarProducto?: (nuevoProducto: Producto) => boolean;
+  buscarProducto?: (idProducto: string) => Producto;
+  modificarProducto?: (idProducto: string, producto: Producto)=>boolean; 
 }
 
-const FormularioProducto = ({ titulo, cargarProducto }: FormProductosProps) => {
+const FormularioProducto = ({
+  titulo,
+  cargarProducto,
+  buscarProducto,
+  modificarProducto
+}: FormProductosProps) => {
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
   } = useForm<Producto>();
+
+  const { id } = useParams()
+
+  useEffect(() => {
+    if (titulo === 'Editar producto' && buscarProducto && id) {
+      const productoEditar = buscarProducto(id);
+      reset(productoEditar);
+    }
+  }, [titulo, buscarProducto, id, reset]);
 
   const onSubmit: SubmitHandler<Producto> = (producto) => {
     if (titulo === "Crear producto") {
@@ -25,10 +43,25 @@ const FormularioProducto = ({ titulo, cargarProducto }: FormProductosProps) => {
           icon: "success",
         });
         reset();
-      }else{
+      } else {
         Swal.fire({
           title: "Upss!",
           text: `El producto ${producto.nombre} no ha podido ser creado. Intente nuevamente en unos minutos.`,
+          icon: "error",
+        });
+      }
+    } else {
+      if (modificarProducto && id) {
+        modificarProducto(id, producto);
+        Swal.fire({
+          title: "Producto editado",
+          text: `El producto ${producto.nombre} ha sido editado con éxito.`,
+          icon: "success",
+        });
+      } else {
+        Swal.fire({
+          title: "Upss!",
+          text: `El producto ${producto.nombre} no ha podido ser editado. Intente nuevamente en unos minutos.`,
           icon: "error",
         });
       }

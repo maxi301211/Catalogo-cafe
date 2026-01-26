@@ -5,12 +5,16 @@ import type { Producto } from "../../types/types";
 import { productoPrueba } from "../../data/productosPruebas";
 
 interface AdminProps {
-  setProductos: React.Dispatch<React.SetStateAction<Producto[]>>
+  setProductos: React.Dispatch<React.SetStateAction<Producto[]>>;
   productos: Producto[];
-  borrarProducto: (idProducto: string)=>boolean
+  borrarProducto: (idProducto: string) => boolean;
 }
 
-const Administrador = ({ setProductos, productos, borrarProducto }: AdminProps) => {
+const Administrador = ({
+  setProductos,
+  productos,
+  borrarProducto,
+}: AdminProps) => {
   const cargarProductoPrueba = () => {
     setProductos(productoPrueba);
   };
@@ -45,10 +49,14 @@ const Administrador = ({ setProductos, productos, borrarProducto }: AdminProps) 
           </tr>
         </thead>
         <tbody>
-          {
-         
-            productos.map((producto, fila)=><ItemProducto key={producto.id} producto={producto} fila={fila+1} borrarProducto={borrarProducto}></ItemProducto>)
-          }
+          {productos.map((producto, fila) => (
+            <ItemProducto
+              key={producto.id}
+              producto={producto}
+              fila={fila + 1}
+              borrarProducto={borrarProducto}
+            ></ItemProducto>
+          ))}
         </tbody>
       </Table>
     </section>

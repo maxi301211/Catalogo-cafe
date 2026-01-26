@@ -25,7 +25,7 @@ const Login = ({setIslogueado}: LoginProps) => {
       sessionStorage.setItem('userKey', JSON.stringify(true))
         navegacion('/admin')
     }else{
-        console.log('correo o contraseña incorrecta')
+        console.error('correo o contraseña incorrecta')
     }
     reset();
   };
