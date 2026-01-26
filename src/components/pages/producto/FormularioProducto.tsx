@@ -1,6 +1,7 @@
 import { Form, Button } from "react-bootstrap";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { Producto } from "../../../types/types";
+import Swal from "sweetalert2";
 
 interface FormProductosProps {
   titulo: string;
@@ -16,11 +17,22 @@ const FormularioProducto = ({ titulo, cargarProducto }: FormProductosProps) => {
   } = useForm<Producto>();
 
   const onSubmit: SubmitHandler<Producto> = (producto) => {
-    console.log(producto);
     if (titulo === "Crear producto") {
-      cargarProducto?.(producto);
+      if (cargarProducto?.(producto)) {
+        Swal.fire({
+          title: "Creaste un producto",
+          text: `El producto ${producto.nombre} ha sido creado con exito.`,
+          icon: "success",
+        });
+        reset();
+      }else{
+        Swal.fire({
+          title: "Upss!",
+          text: `El producto ${producto.nombre} no ha podido ser creado. Intente nuevamente en unos minutos.`,
+          icon: "error",
+        });
+      }
     }
-    reset();
   };
 
   return (
