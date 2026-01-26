@@ -7,9 +7,10 @@ import { productoPrueba } from "../../data/productosPruebas";
 interface AdminProps {
   setProductos: React.Dispatch<React.SetStateAction<Producto[]>>
   productos: Producto[];
+  borrarProducto: (idProducto: string)=>boolean
 }
 
-const Administrador = ({ setProductos, productos }: AdminProps) => {
+const Administrador = ({ setProductos, productos, borrarProducto }: AdminProps) => {
   const cargarProductoPrueba = () => {
     setProductos(productoPrueba);
   };
@@ -46,7 +47,7 @@ const Administrador = ({ setProductos, productos }: AdminProps) => {
         <tbody>
           {
          
-            productos.map((producto, fila)=><ItemProducto key={producto.id} producto={producto} fila={fila+1}></ItemProducto>)
+            productos.map((producto, fila)=><ItemProducto key={producto.id} producto={producto} fila={fila+1} borrarProducto={borrarProducto}></ItemProducto>)
           }
         </tbody>
       </Table>

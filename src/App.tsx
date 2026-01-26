@@ -31,6 +31,12 @@ function App() {
     return true;
   };
 
+  const borrarProducto = (idProducto: string) =>{
+    const productosFiltrados = productos.filter((producto)=> producto.id !== idProducto)
+    setProductos(productosFiltrados)
+    return true;
+  }
+
   return (
     <>
       <BrowserRouter>
@@ -61,6 +67,7 @@ function App() {
                   <Administrador
                     setProductos={setProductos}
                     productos={productos}
+                    borrarProducto={borrarProducto}
                   ></Administrador>
                 }
               ></Route>
