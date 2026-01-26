@@ -81,7 +81,7 @@ function App() {
                 }
               ></Route>
               <Route
-                path="/admin/editar"
+                path="/admin/editar/:id"
                 element={
                   <FormularioProducto
                     titulo={"Editar producto"}
