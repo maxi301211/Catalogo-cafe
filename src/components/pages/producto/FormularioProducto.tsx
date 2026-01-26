@@ -2,7 +2,7 @@ import { Form, Button } from "react-bootstrap";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { Producto } from "../../../types/types";
 import Swal from "sweetalert2";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useEffect } from "react";
 
 interface FormProductosProps {
@@ -27,6 +27,8 @@ const FormularioProducto = ({
 
   const { id } = useParams()
 
+  const navegacion = useNavigate()
+  
   useEffect(() => {
     if (titulo === 'Editar producto' && buscarProducto && id) {
       const productoEditar = buscarProducto(id);
@@ -58,6 +60,7 @@ const FormularioProducto = ({
           text: `El producto ${producto.nombre} ha sido editado con éxito.`,
           icon: "success",
         });
+        navegacion('/admin')
       } else {
         Swal.fire({
           title: "Upss!",
