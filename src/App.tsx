@@ -42,19 +42,22 @@ function App() {
   const buscarProducto = (idProducto: string): Producto =>
     productos.find((producto) => producto.id === idProducto) as Producto;
 
-  const modificarProducto = (idProducto: string, producto: Producto):boolean =>{
-    const productosEditados = productos.map((itemProducto): Producto=>{
-      if(itemProducto.id === idProducto){
+  const modificarProducto = (
+    idProducto: string,
+    producto: Producto,
+  ): boolean => {
+    const productosEditados = productos.map((itemProducto): Producto => {
+      if (itemProducto.id === idProducto) {
         return {
           ...itemProducto,
-          ...producto
-        }
+          ...producto,
+        };
       }
-      return itemProducto
-    })
-    setProductos(productosEditados)
-    return true
-  }
+      return itemProducto;
+    });
+    setProductos(productosEditados);
+    return true;
+  };
 
   return (
     <>
@@ -67,8 +70,12 @@ function App() {
               element={<Inicio productos={productos}></Inicio>}
             ></Route>
             <Route
-              path="/detalle"
-              element={<DetalleProducto></DetalleProducto>}
+              path="/detalle/:id"
+              element={
+                <DetalleProducto
+                  buscarProducto={buscarProducto}
+                ></DetalleProducto>
+              }
             ></Route>
             <Route
               path="/login"

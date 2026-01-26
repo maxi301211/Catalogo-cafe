@@ -6,7 +6,7 @@ interface CardProps {
   producto: Producto;
 }
 
-const CardProducto = ({producto}: CardProps) => {
+const CardProducto = ({ producto }: CardProps) => {
   return (
     <Col md={4} lg={3} className="mb-3">
       <Card className="h-100">
@@ -25,7 +25,7 @@ const CardProducto = ({producto}: CardProps) => {
           </Card.Text>
         </Card.Body>
         <Card.Footer className="text-end">
-          <Link to={"/detalle"} className="me-2 btn btn-success">
+          <Link to={"/detalle/" + producto.id} className="me-2 btn btn-success">
             Ver más
           </Link>
         </Card.Footer>

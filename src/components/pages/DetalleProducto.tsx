@@ -1,31 +1,51 @@
 import { Container, Card, Row, Col } from "react-bootstrap";
+import { useMemo } from "react";
+import { useParams } from "react-router";
+import type { Producto } from "../../types/types";
 
-const DetalleProducto = () => {
+interface DetalleProps {
+  buscarProducto: (idProducto: string) => Producto;
+}
+
+const DetalleProducto = ({ buscarProducto }: DetalleProps) => {
+  const { id } = useParams();
+  const productoBuscado = useMemo(() => {
+    return id ? buscarProducto(id) : null;
+  }, [buscarProducto, id]);
   return (
     <Container className="my-3 mainSection">
-      <Card>
-        <Row>
-          <Col md={6}>
-            <Card.Img
-              variant="top"
-              src="https://images.pexels.com/photos/414555/pexels-photo-414555.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-            />
-          </Col>
-          <Col md={6}>
-            <Card.Body>
-              <Card.Title className="primary-font">Capuchino</Card.Title>
-              <hr />
-              <Card.Text>
-              El café americano es una bebida caliente que consiste en un espresso diluido con agua caliente, lo que resulta en una taza de café suave y aromático. Es una opción popular para aquellos que prefieren un café menos intenso que el espresso tradicional. Perfecto para disfrutar en cualquier momento del día.
-              <br/>
-              <br/>
-              <span className="primary-font fw-semibold ">Categoria:</span> Infusiones
-              <br className='mb-3'/>
-              <span className="primary-font fw-semibold ">Precio: $1000</span></Card.Text>
-            </Card.Body>
-          </Col>
-        </Row>
-      </Card>
+      {productoBuscado ? (
+        <Card>
+          <Row>
+            <Col md={6}>
+              <Card.Img variant="top" src={productoBuscado.imagen} alt={productoBuscado.nombre}/>
+            </Col>
+            <Col md={6}>
+              <Card.Body>
+                <Card.Title className="primary-font">
+                  {productoBuscado.nombre}
+                </Card.Title>
+                <hr />
+                <Card.Text>
+                  {productoBuscado.descripcion_amplia}
+                  <br />
+                  <br />
+                  <span className="primary-font fw-semibold ">
+                    Categoria:
+                  </span>{" "}
+                  {productoBuscado.categoria}
+                  <br className="mb-3" />
+                  <span className="primary-font fw-semibold ">
+                    Precio: ${productoBuscado.precio}
+                  </span>
+                </Card.Text>
+              </Card.Body>
+            </Col>
+          </Row>
+        </Card>
+      ) : (
+        <p>Cargando producto...</p>
+      )}
     </Container>
   );
 };
