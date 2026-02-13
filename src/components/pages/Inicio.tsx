@@ -14,6 +14,14 @@ const Inicio = ({ productos }: InicioProps) => {
     setTerminoBusqueda(event.target.value);
   };
 
+  const productosFiltrados = productos.filter((productos) => {
+    return productos.nombre
+      .toLowerCase()
+      .includes(terminoBusqueda.toLowerCase());
+  });
+
+  console.log(productosFiltrados);
+
   return (
     <section className="mainSection">
       <img
@@ -36,9 +44,21 @@ const Inicio = ({ productos }: InicioProps) => {
           </Form.Group>
         </Form>
         <Row>
-          {productos.map((producto) => (
-            <CardProducto key={producto.id} producto={producto}></CardProducto>
-          ))}
+          {productosFiltrados.length > 0 ? (
+            productosFiltrados.map((producto) => (
+                <CardProducto
+                  key={producto.id}
+                  producto={producto}
+                ></CardProducto>
+              ))
+          ) : (
+            productos.map((producto) => (
+              <CardProducto
+                key={producto.id}
+                producto={producto}
+              ></CardProducto>
+            ))
+          )}
         </Row>
       </Container>
     </section>
